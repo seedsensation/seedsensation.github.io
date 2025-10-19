@@ -37,11 +37,15 @@ class Item {
     name = "";
     description = "";
     flags = 0;
+    required_flag = 0;
+    failed_description = 0;
 
-    constructor(name, description, flags) {
+    constructor(name, description, flags, required_flag, failed_description) {
         this.name = name;
         this.description = description;
         this.flags = flags;
+        this.required_flag = required_flag;
+        this.failed_description = failed_description;
     }
 }
 
@@ -61,9 +65,7 @@ function send() {
 
     const full_node = document.createElement("p");
     for (const text of arguments) {
-        console.log(text);
         if (Array.isArray(text)) {
-            console.log("is array");
             for (var i=0; i < text.length; i++) {
                 const node = document.createElement("p");
                 const textnode = document.createTextNode(text[i]);
@@ -105,7 +107,7 @@ var left_room = new Room("The path leads to a small room, with sigils carved int
 var right_room = new Room("Right","h",new Map(), new Map());
 var first_junction = new Room("You come to a junction. There is a split in the path ahead.","The path splits ahead of you, in two directions - <left> and <right>.",
                               new Map([["left",left_room],["right",right_room]]),
-                              new Map([["body", new Item("On the ground in front of you, the <body> of one of your comrades lies, still smouldering.","A gnoll, fur burned, skin sizzling. The words 'Expedition 45' are stitched onto the back of their cloak.", 3)]]));
+                              new Map([["body", new Item("On the ground in front of you, the <body> of one of your comrades lies, still smouldering.","A gnoll, fur burned, skin sizzling. The words 'Expedition 45' are stitched onto the back of their cloak.\nYou tear a piece from their cloak.\nTo remember them by.", 3)]]));
 var opening_room = new Room("You arrive at the entrance to the maze. It's a dead end.","Lightning crackles all around you. Walls tower a hundred metres into the air, and an endless light pours in all around you. There's only one path: <forward>.", new Map([["forward", first_junction]]));
 first_junction.exits.set("back",opening_room);
 left_room.exits.set("back",first_junction);
@@ -133,8 +135,12 @@ function respond(text) {
             if ( room.items.has ) { console.log("WOO") }
             if (room.items.has(words[1])) {
                 var item = room.items.get(words[1]);
-                if (item.flags != 0) { globalThis.flags.push(item.flags) }
-                send(text, item.description)
+                if (globalThis.flags.includes(item.flags)) {
+                    send(text,"You've already investigated that.");
+                } else {
+                    globalThis.flags.push(item.flags);
+                    send(text, item.description);
+                }
             } else {
                 send(text, "There's no item in the room matching that description.")
             }
