@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css?family=Playfair+Display:900');
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Workbench&display=swap');
 
@@ -40,4 +41,13 @@ input[type=text] {
     white-space: pre-wrap;
 }
 
-
+.vyskant {
+    font-family: 'Droid Serif', serif;
+    text-align: center;
+    width: 100%;
+    display: inline-block;
+    margin-top: 5px;
+    margin-bottom: 24px;
+    font-size: 51px;
+    color: #FFE6E6;
+}
