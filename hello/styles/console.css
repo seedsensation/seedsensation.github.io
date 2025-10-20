@@ -2,15 +2,23 @@
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Workbench&display=swap');
 
-* {
+body.invert {
+    color: black;
+    background: white;
+    font-family: "VT323", monospace;
+    font-size: 32;
+}
+body {
     color: white;
     background: black;
     font-family: "VT323", monospace;
     font-size: 32;
-
-
 }
+
+
 input[type=text] {
+    font-family: "VT323", monospace;
+    font-size: 32;
     color: white;
     width: 97%;
     bottom: 0;
