@@ -295,6 +295,11 @@ function respond(text) {
             globalThis.falsenamecounter++;
             break;
 
+        case "solus":
+            sendVyskant("The one who cannot die. Tormented by the gods they empower, a weapon for those they despise. They are false.")
+            globalThis.falsenamecounter++;
+            break;
+
         case "steph":
         case "sparks-like-lightning":
         case "steph sparks-like-lightning":
